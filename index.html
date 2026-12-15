@@ -3,202 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Voyage & Découverte - Madagascar</title>
-    <meta name="description" content="Découvrez les plus beaux paysages de Madagascar.">
-
+    <title>TASKFLOW</title>
     <link rel="stylesheet" href="style.css">
-</head>
-
+    <link rel="stylesheet" href="css/style.css">
+    <script src="script.js" defer></script>
 <body>
-
-    <!-- En-tête du site -->
-    <header class="entete">
-        <div class="identite">
-            <img src="images/logo.png" alt="Logo Voyage et Découverte">
-            <div>
-                <h2>Voyage & Découverte</h2>
-                <p>Explorez le monde, vivez des expériences uniques</p>
-            </div>
-        </div>
-
-        <!-- Menu de navigation -->
-        <nav aria-label="Navigation principale">
-            <ul>
-                <li><a href="#accueil">Accueil</a></li>
-                <li><a href="#destinations">Destinations</a></li>
-                <li><a href="#conseils">Conseils</a></li>
-                <li><a href="#apropos">À propos</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+    <header>
+        <h1>TaskFlow</h1>
+       
+        <nav>
+            <a href="#acceuil">Acceuil</a> 
+            <a href="#ajouter">Ajouter</a> 
+            <a href="#taches"> Mes taches</a>     
         </nav>
     </header>
 
-    <!-- Contenu principal -->
-    <main>
+     <main id="acceuil">
+        <h2>Bienvenue</h2>
+        <p>Faciliter vos taches avec TaskFlow</p>
 
-        <!-- Bannière d'accueil -->
-        <section id="accueil" class="banniere">
-            <div class="texte-banniere">
-                <h1>Madagascar, une île aux mille trésors</h1>
+        <section id="ajouter">
+            <h2>Ajouter une tache</h2>
 
-                <p>
-                    Des paysages à couper le souffle, une culture
-                    riche et des rencontres inoubliables vous attendent.
-                </p>
+            <form id="taskForm">
 
-                <a href="#destinations" class="bouton">
-                    Découvrir Madagascar
-                </a>
-            </div>
-        </section>
+                <label>Titre</label>
+                <input type="text" id="titre">
+                <br><br>
 
-        <!-- Destinations et informations complémentaires -->
-        <div class="contenu">
+                <label>Description</label>
+                <textarea id="description"></textarea>
+                <br><br>
 
-            <section id="destinations" class="destinations">
-                <h2>Nos dernières destinations</h2>
+                <label>Priorite</label>
+                <select id="priorite">
+                    <option>Basse</option>
+                    <option>Moyenne</option>
+                    <option>Haute</option>
+                </select>
+                <br><br>
 
-                <div class="cartes">
-
-                    <article class="carte">
-                        <figure>
-                            <img src="images/baobabs.jpg"
-                                 alt="Allée des baobabs à Madagascar">
-                            <figcaption>Allée des Baobabs</figcaption>
-                        </figure>
-
-                        <h3>Allée des Baobabs</h3>
-                        <p>
-                            Un site emblématique de Madagascar,
-                            à ne pas manquer lors de votre voyage.
-                        </p>
-                        <a href="#conseils">Lire la suite →</a>
-                    </article>
-
-                    <article class="carte">
-                        <figure>
-                            <img src="images/nosy-be.jpg"
-                                 alt="Plage de Nosy Be">
-                            <figcaption>Nosy Be</figcaption>
-                        </figure>
-
-                        <h3>Nosy Be</h3>
-                        <p>
-                            Une île paradisiaque, idéale pour se
-                            détendre et profiter de la mer.
-                        </p>
-                        <a href="#conseils">Lire la suite →</a>
-                    </article>
-
-                    <article class="carte">
-                        <figure>
-                            <img src="images/tsingy.jpg"
-                                 alt="Paysage des Tsingy de Bemaraha">
-                            <figcaption>Tsingy de Bemaraha</figcaption>
-                        </figure>
-
-                        <h3>Tsingy de Bemaraha</h3>
-                        <p>
-                            Un paysage unique au monde, classé
-                            au patrimoine mondial de l'UNESCO.
-                        </p>
-                        <a href="#conseils">Lire la suite →</a>
-                    </article>
-
-                </div>
+                <button type="submit">Ajouter</button>
+            </form>
             </section>
+            <section id="taches">
+             <h2>Mes tâches</h2>
 
-            <!-- Colonne latérale -->
-            <aside class="barre-laterale">
+    <label>Filtrer les tâches:</label>
 
-                <section id="conseils" class="encadre">
-                    <h3>Bon à savoir</h3>
-                    <p>
-                        La meilleure période pour visiter Madagascar
-                        s'étend généralement d'avril à novembre,
-                        selon les régions.
-                    </p>
-                </section>
+    <select id="filtre">
+        <option value="toutes">Toutes</option>
+        <option value="attente">En attente</option>
+        <option value="terminees">Terminées</option>
+    </select>
 
-                <section class="encadre newsletter">
-                    <h3>Abonnez-vous à notre newsletter</h3>
-                    <p>
-                        Recevez nos conseils et nos offres spéciales
-                        directement dans votre boîte mail.
-                    </p>
+    <div id="liste"></div>
+</section>
+     </main>
+<aside>
+    <h2>Informations</h2>
 
-                    <form action="#" method="post">
-                        <label for="email">Votre adresse e-mail</label>
-                        <input type="email" id="email" name="email"
-                               placeholder="exemple@email.com" required>
-                        <button type="submit">S'abonner</button>
-                    </form>
-                </section>
+    <p>Total des tâches : <span id="total">0</span></p>
 
-                <section class="encadre">
-                    <h3>Nos partenaires</h3>
-                    <div class="logos">
-                        <img src="images/logo-madagascar.jpg" alt="logo-madagascar">
-                        <img src="images/logo-air-madagascar.jpg" alt="logo-air-madagascar">
-                        <img src="images/radisson.jpg" alt="logo-radisson">
-                    </div>
-            
-            
-                </section>
+    <p>Tâches terminées : <span id="terminees">0</span></p>
 
-            </aside>
-        </div>
+    <p>Tâches en attente : <span id="attente">0</span></p>
+</aside>
 
-    </main>
+    
 
-    <!-- Pied de page -->
-    <footer class="pied-page">
-        <div class="colonnes-pied">
-
-            <section id="apropos">
-                <h2>Voyage & Découverte</h2>
-                <p>
-                    Explorez le monde, vivez des expériences uniques.
-                </p>
-                <div class="social-icons">
-                  <img src="images/facebook.png" alt="Facebook">
-                  <img src="images/instagram.png" alt="Instagram">
-                  <img src="images/youtube.png" alt="Youtube">
-
-                </div>
-            </section>
-
-            <nav aria-label="Liens de pied de page">
-                <h3>Liens utiles</h3>
-                <ul>
-                    <li><a href="#accueil">Accueil</a></li>
-                    <li><a href="#destinations">Destinations</a></li>
-                    <li><a href="#conseils">Conseils</a></li>
-                    <li><a href="#apropos">À propos</a></li>
-                </ul>
-            </nav>
-
-            <address id="contact">
-                <h3>Contact</h3>
-                <p>🎪 Antananarivo, Madagascar </p>
-                <p>📞Téléphone : +261 34 12 345 67</p>
-               <p>📧 E-mail : contact@voyage-decouverte.mg</p>
-            </address>
-
-            <section>
-                <h3>Partenaires</h3>
-                <p>Ensemble pour un tourisme durable et responsable.</p>
-            </section>
-
-        </div>
-
-        <p class="copyright">
-            <small>
-                © 2026 Voyage & Découverte. Tous droits réservés.
-            </small>
-        </p>
-    </footer>
-
+<footer>
+    <p>TaskFlow-Gestion de taches</p>
+</footer>
+    
 </body>
 </html>
